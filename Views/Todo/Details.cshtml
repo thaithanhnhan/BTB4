@@ -1,0 +1,24 @@
+@model TodoTask
+
+@{
+    ViewData["Title"] = "Chi tiết công việc";
+}
+
+<h1>Chi tiết công việc</h1>
+<hr />
+
+<dl class="row todo-details">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Id)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Id)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Name)</dt>
+    <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.IsCompleted)</dt>
+    <dd class="col-sm-9">
+        <input class="form-check-input" type="checkbox" checked="@Model.IsCompleted" disabled />
+    </dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id">Sửa</a> |
+<a asp-action="Index">Quay trở lại</a>
